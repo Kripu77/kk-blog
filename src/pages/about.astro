@@ -36,9 +36,12 @@ const links = [
       As more people came to rely on the platform, performance engineering took
       up a large part of my time. On the server, that meant profiling CPU and
       heap usage to remove event loop stalls, slow serialisation and garbage
-      collection pauses, so the same infrastructure could serve more users. On
-      the LLM side, it meant fixing prompt caching bugs and cutting the work
-      that burned more tokens than it needed to.
+      collection pauses, so the same infrastructure could serve more users. In
+      the browser, it meant cutting excess DOM nodes and over-fetching, fixing
+      layout shifts and CPU spikes, and stopping the heap growth and page
+      crashes caused by quadratic work on streamed agent replies. On the LLM
+      side, it meant fixing prompt caching bugs and cutting the work that burned
+      more tokens than it needed to.
     </p>
     <p>
       This blog is a record of what that work teaches: LLM internals, AI
