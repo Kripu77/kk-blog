@@ -21,19 +21,32 @@ const links = [
   <h1>About</h1>
   <div class="bio">
     <p class="lede">
-      I'm Kripu, a software engineer learning how language models work from the
-      tensors up.
+      I'm Kripu, a software engineer building agentic AI systems and learning
+      how they work from the tensors up.
+    </p>
+    <p>
+      Most recently I helped take an agentic platform from proof of concept to
+      MVP to the way a large professional services firm works day to day. It
+      runs frontier models in a sandbox, writes documents, builds slide decks,
+      remembers context, runs scheduled agents and integrates deeply with
+      Microsoft Graph.
+    </p>
+    <p>
+      A lot of that work was making it fast and stable: chasing CPU and heap
+      problems in Node, dealing with heavy base64 image payloads, cutting
+      expensive <code>JSON.parse</code> and validation costs, and finding the
+      stalls and GC pauses behind slow requests.
+    </p>
+    <p>
+      Day to day that means working across different frontier models, prompt
+      caching, context engineering, and rich text editor frameworks like
+      Lexical.
     </p>
     <p>
       This blog is my public notebook. I write a post when something finally
-      makes sense to me, usually after it did not for a while. The goal is to
-      explain each idea the way I wish it had been explained to me: with working
-      code, real shapes and no hand waving.
-    </p>
-    <p>
-      Most posts are about LLM internals, the maths that matters in practice,
-      and the engineering around shipping models: evals, tokenizers, latency and
-      cost.
+      makes sense to me, usually after it did not for a while: LLM internals, AI
+      engineering, and performance work on the web and in the backend, with
+      working code, real numbers and no hand waving.
     </p>
   </div>
 
@@ -59,6 +72,15 @@ const links = [
 
   .bio p:not(.lede) {
     margin-bottom: 0;
+  }
+
+  .bio code {
+    padding: 0.1em 0.35em;
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--code-bg);
+    font-family: var(--font-mono);
+    font-size: var(--text-code);
   }
 
   .links {

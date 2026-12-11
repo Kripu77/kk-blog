@@ -3,7 +3,7 @@ export const site = {
   name: "Kripu Khadka",
   title: "Kripu Khadka",
   description:
-    "Notes on LLMs, tensors and AI engineering, written while I learn them, for engineers who want the mechanics without the mystique.",
+    "Notes on LLMs, AI engineering and performance, written while I learn them, for engineers who want the mechanics without the mystique.",
   locale: "en-AU",
   author: {
     name: "Kripu Khadka",
@@ -11,7 +11,7 @@ export const site = {
   },
   links: {
     github: "https://github.com/Kripu77",
-    linkedin: "https://www.linkedin.com/in/kripu-khadka/",
+    linkedin: "https://www.linkedin.com/in/kripukhadka",
   },
   newsletter: {
     formAction: "",
