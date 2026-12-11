@@ -1,0 +1,53 @@
+---
+interface Props {
+  takeaways: string[];
+}
+
+const { takeaways } = Astro.props;
+---
+
+{takeaways.length > 0 && (
+  <aside class="what-clicked" aria-labelledby="what-clicked-heading">
+    <h2 id="what-clicked-heading">What clicked</h2>
+    <ul>
+      {takeaways.map((takeaway) => (
+        <li>{takeaway}</li>
+      ))}
+    </ul>
+  </aside>
+)}
+
+<style>
+  .what-clicked {
+    max-width: var(--measure);
+    margin-top: var(--space-16);
+    padding: var(--space-6);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    transition:
+      background-color var(--duration-theme) var(--ease-out),
+      border-color var(--duration-theme) var(--ease-out);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: var(--text-lg);
+    line-height: var(--leading-snug);
+  }
+
+  ul {
+    margin: var(--space-3) 0 0;
+    padding-left: var(--space-5);
+  }
+
+  li + li {
+    margin-top: var(--space-2);
+  }
+
+  @media (max-width: 600px) {
+    .what-clicked {
+      padding: var(--space-5);
+    }
+  }
+</style>

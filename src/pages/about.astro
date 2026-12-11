@@ -1,0 +1,94 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../site.config.ts";
+
+const links = [
+  { label: "GitHub", href: site.links.github, detail: "Code from the posts" },
+  { label: "LinkedIn", href: site.links.linkedin, detail: "Work history" },
+  {
+    label: "Email",
+    href: `mailto:${site.author.email}`,
+    detail: site.author.email,
+  },
+  { label: "RSS", href: "/rss.xml", detail: "Every post, in your reader" },
+];
+---
+
+<BaseLayout
+  title="About"
+  description={`About ${site.author.name}: background, links and contact.`}
+>
+  <h1>About</h1>
+  <div class="bio">
+    <p class="lede">
+      Kripu here. Most of my time goes into building agentic AI systems and
+      understanding how they work underneath.
+    </p>
+    <p>
+      The latest started as a proof of concept and is now how a large
+      professional services firm does its work. It connects to the firm's
+      internal systems and knowledge, keeps personal context for each user, and
+      takes actions for them with a human in the loop. Frontier models run code
+      in our own sandbox, and the platform spends millions of dollars a year on
+      inference.
+    </p>
+    <p>
+      As more people came to rely on the platform, performance engineering took
+      up a large part of my time. On the server, that meant profiling CPU and
+      heap usage to remove event loop stalls, slow serialisation and garbage
+      collection pauses, so the same infrastructure could serve more users. On
+      the LLM side, it meant fixing prompt caching bugs and cutting the work
+      that burned more tokens than it needed to.
+    </p>
+    <p>
+      This blog is a record of what that work teaches: LLM internals, AI
+      engineering and performance.
+    </p>
+  </div>
+
+  <h2 class="section-label">Elsewhere</h2>
+  <ul class="links">
+    {links.map((link) => (
+      <li>
+        <a href={link.href}>{link.label}</a>
+        <span>{link.detail}</span>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
+
+<style>
+  .bio {
+    max-width: var(--measure);
+  }
+
+  .bio p + p {
+    margin-top: var(--space-5);
+  }
+
+  .bio p:not(.lede) {
+    margin-bottom: 0;
+  }
+
+  .links {
+    max-width: var(--measure);
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--border-width) solid var(--border);
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--space-4);
+    padding: var(--space-3) 0;
+    border-bottom: var(--border-width) solid var(--border);
+  }
+
+  span {
+    color: var(--ink-muted);
+    font-size: var(--text-md);
+  }
+</style>

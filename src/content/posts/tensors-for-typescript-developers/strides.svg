@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" font-family="Inter, system-ui, sans-serif">
+  <style>.bg{fill:#ffffff}.cell{fill:#f4f4f6;stroke:#d6d8dc}.ink{fill:#16171a}.muted{fill:#5b5e66}.accent{fill:#4f55c4}.hit{stroke:#4f55c4}@media (prefers-color-scheme:dark){.bg{fill:#141519}.cell{fill:#1b1c21;stroke:#31343b}.ink{fill:#e6e7ea}.muted{fill:#9c9ea6}.accent{fill:#9096f0}.hit{stroke:#9096f0}}</style>
+  <rect class="bg" width="800" height="300"/>
+  <g font-size="14" class="muted">
+    <text x="40" y="44">Buffer: six floats in memory</text>
+    <text x="40" y="164">Shape [2, 3], strides [3, 1]</text>
+    <text x="440" y="164">Transpose: shape [3, 2], strides [1, 3]</text>
+  </g>
+  <g font-size="16" class="ink" text-anchor="middle">
+    <g class="cell">
+      <rect x="40" y="60" width="60" height="44" rx="4"/>
+      <rect x="104" y="60" width="60" height="44" rx="4"/>
+      <rect x="168" y="60" width="60" height="44" rx="4"/>
+      <rect x="232" y="60" width="60" height="44" rx="4"/>
+      <rect x="296" y="60" width="60" height="44" rx="4"/>
+      <rect x="360" y="60" width="60" height="44" rx="4" class="hit" stroke-width="2"/>
+    </g>
+    <text x="70" y="88">0</text><text x="134" y="88">1</text><text x="198" y="88">2</text>
+    <text x="262" y="88">3</text><text x="326" y="88">4</text><text x="390" y="88">5</text>
+    <g class="cell">
+      <rect x="40" y="180" width="60" height="44" rx="4"/>
+      <rect x="104" y="180" width="60" height="44" rx="4"/>
+      <rect x="168" y="180" width="60" height="44" rx="4"/>
+      <rect x="40" y="228" width="60" height="44" rx="4"/>
+      <rect x="104" y="228" width="60" height="44" rx="4"/>
+      <rect x="168" y="228" width="60" height="44" rx="4" class="hit" stroke-width="2"/>
+    </g>
+    <text x="70" y="208">0</text><text x="134" y="208">1</text><text x="198" y="208">2</text>
+    <text x="70" y="256">3</text><text x="134" y="256">4</text><text x="198" y="256">5</text>
+    <g class="cell">
+      <rect x="440" y="180" width="60" height="28" rx="4"/>
+      <rect x="504" y="180" width="60" height="28" rx="4"/>
+      <rect x="440" y="212" width="60" height="28" rx="4"/>
+      <rect x="504" y="212" width="60" height="28" rx="4"/>
+      <rect x="440" y="244" width="60" height="28" rx="4"/>
+      <rect x="504" y="244" width="60" height="28" rx="4" class="hit" stroke-width="2"/>
+    </g>
+    <text x="470" y="200">0</text><text x="534" y="200">3</text>
+    <text x="470" y="232">1</text><text x="534" y="232">4</text>
+    <text x="470" y="264">2</text><text x="534" y="264">5</text>
+  </g>
+  <g font-size="13" class="accent">
+    <text x="240" y="256">[1, 2] → offset 1·3 + 2·1 = 5</text>
+    <text x="580" y="264">[2, 1] → offset 2·1 + 1·3 = 5</text>
+  </g>
+</svg>

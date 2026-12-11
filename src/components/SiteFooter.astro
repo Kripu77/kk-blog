@@ -1,0 +1,31 @@
+---
+import { site } from "../site.config.ts";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <span>
+    © {year} {site.author.name}
+  </span>
+  <a href="/rss.xml">RSS</a>
+</footer>
+
+<style>
+  .site-footer {
+    width: 100%;
+    max-width: calc(var(--page-max) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: var(--space-8) var(--gutter) var(--space-12);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    color: var(--ink-faint);
+    font-size: var(--text-sm);
+  }
+
+  a {
+    color: inherit;
+  }
+</style>

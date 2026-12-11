@@ -1,0 +1,60 @@
+@view-transition {
+  navigation: auto;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(
+    120deg,
+    var(--bg-warm),
+    var(--bg),
+    var(--bg-cool),
+    var(--bg),
+    var(--bg-warm)
+  );
+  background-size: var(--drift-size) var(--drift-size);
+  animation: drift var(--duration-drift) var(--ease-in-out) infinite alternate;
+}
+
+::view-transition-old(root) {
+  animation: fade-out var(--duration-fast) var(--ease-out) both;
+}
+
+::view-transition-new(root) {
+  animation: page-in var(--duration-page) var(--ease-out) both;
+}
+
+@keyframes drift {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--shift-page));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  body::before {
+    animation: none;
+  }
+}

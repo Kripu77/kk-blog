@@ -1,0 +1,52 @@
+<div class="reading-progress" aria-hidden="true"></div>
+
+<style>
+  .reading-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 5;
+    height: var(--progress-height);
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    view-transition-name: reading-progress;
+  }
+
+  :global(body:has(.reading-progress))::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      120% 80% at 50% 110%,
+      var(--accent-wash),
+      transparent 70%
+    );
+    opacity: 0;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .reading-progress {
+      animation: fill linear both;
+      animation-timeline: scroll(root);
+    }
+
+    :global(body:has(.reading-progress))::after {
+      animation: tint linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  @keyframes fill {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes tint {
+    to {
+      opacity: var(--reading-tint-max);
+    }
+  }
+</style>

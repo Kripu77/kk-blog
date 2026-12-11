@@ -1,0 +1,43 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption?: string;
+}
+
+const { src, alt, caption } = Astro.props;
+---
+
+<figure class="figure">
+  <Image
+    src={src}
+    alt={alt}
+    widths={[640, 960, 1280]}
+    sizes="(max-width: 800px) 100vw, 800px"
+  />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .figure {
+    margin-inline: 0;
+  }
+
+  .figure :global(img) {
+    display: block;
+    width: 100%;
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+
+  figcaption {
+    margin-top: var(--space-2);
+    color: var(--ink-faint);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+  }
+</style>
