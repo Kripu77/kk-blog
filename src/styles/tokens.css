@@ -1,0 +1,95 @@
+:root {
+  color-scheme: light dark;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-features: "cv11", "ss01";
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.875rem, 1.5rem + 1.6vw, 2.5rem);
+  --text-code: 0.88em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-body: 1.65;
+  --leading-code: 1.6;
+
+  --tracking-tight: -0.022em;
+  --tracking-snug: -0.012em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  --measure: 68ch;
+  --page-max: 46rem;
+  --date-gutter: 8.5rem;
+  --gutter: max(var(--space-4), 5vw);
+  --form-max: 28rem;
+  --input-min: 14rem;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --border-width: 1px;
+  --rule-width: 2px;
+  --progress-height: 2px;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --underline-offset: 3px;
+  --icon-size: 18px;
+  --hit-size: 40px;
+
+  --bg-warm: light-dark(#fafaf9, #0f0f11);
+  --bg: light-dark(#f9f9f9, #0e0f12);
+  --bg-cool: light-dark(#f8f9fa, #0d0f13);
+  --surface: light-dark(#ffffff, #141519);
+  --surface-hover: light-dark(#ffffff, #16171b);
+  --code-bg: light-dark(#f4f4f6, #15161a);
+  --ink: light-dark(#16171a, #e6e7ea);
+  --ink-muted: light-dark(#5b5e66, #9c9ea6);
+  --ink-faint: light-dark(#80838c, #70737c);
+  --border: light-dark(#e6e7ea, #23252b);
+  --border-strong: light-dark(#d6d8dc, #31343b);
+  --accent: light-dark(#4f55c4, #9096f0);
+  --accent-wash: light-dark(#4f55c4, #6a70e0);
+  --underline-rest: color-mix(in srgb, currentColor 30%, transparent);
+  --selection: color-mix(in srgb, var(--accent) 22%, transparent);
+
+  --duration-fast: 150ms;
+  --duration-theme: 200ms;
+  --duration-page: 250ms;
+  --duration-slow: 400ms;
+  --duration-drift: 48s;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --shift-page: 8px;
+  --lift-row: -1px;
+  --reading-tint-max: 0.035;
+  --drift-size: 400%;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

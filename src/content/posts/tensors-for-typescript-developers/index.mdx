@@ -1,0 +1,107 @@
+---
+title: Tensors for TypeScript developers
+summary: A tensor is a flat typed array plus a shape and strides. Once you see that, broadcasting, transposes and reshapes stop being magic.
+publishedAt: 2026-11-18
+updatedAt: 2026-12-04
+tags: [tensors, typescript, pytorch]
+takeaways:
+  - A tensor is a flat buffer, a shape and strides.
+  - Transposes and many reshapes are new views, not copies.
+  - Broadcasting is a stride of zero on a size 1 axis.
+---
+
+import stridesDiagram from "./strides.svg";
+
+I spent years writing TypeScript before I touched PyTorch. The first week felt like reading a language where every noun had a secret. Shapes changed under me, a transpose made something "not contiguous", and adding a vector to a matrix just worked when I expected an error.
+
+The fix was not more maths. It was seeing that a tensor is a data structure I already know, with two small pieces of metadata on top.
+
+## A tensor is an array with a view
+
+Strip away the API and a tensor is three things: a flat buffer of numbers, a **shape** that says how to read it as a grid, and **strides** that say how far to jump in the buffer to move one step along each axis.
+
+If you have used a `Float32Array` to hold pixels and computed `y * width + x` by hand, you have already built a two dimensional tensor. Strides are just that multiplication, generalised.
+
+> Shape is what the tensor claims to be. Strides are how it actually walks memory. Most confusing behaviour lives in the gap between the two.
+
+<Figure
+  src={stridesDiagram}
+  alt="Six numbers in a row, read as a 2 by 3 grid and as its 3 by 2 transpose. Both views reach the number 5 at buffer offset 5."
+  caption="One buffer, two views. The transpose only swaps the strides."
+/>
+
+### Seeing it in PyTorch
+
+Here is a 2 by 3 tensor. The buffer is six floats in a row. To move down one row you skip three numbers; to move across one column you skip one.
+
+```python
+import torch
+
+x = torch.arange(6, dtype=torch.float32).reshape(2, 3)
+print(x.shape)            # torch.Size([2, 3])
+print(x.stride())         # (3, 1)
+
+xt = x.T                  # no copy, just swapped strides
+print(xt.stride())        # (1, 3)
+print(xt.is_contiguous()) # False
+
+bias = torch.tensor([0.5, 1.0, 1.5])
+print((x + bias).shape)   # torch.Size([2, 3]) via broadcasting
+```
+
+The transpose did not move a single number. It returned a new view over the same buffer with the strides swapped. That is why it is instant, and why some operations later ask you to call `.contiguous()` first: they want a buffer they can read straight through.
+
+### The same idea in TypeScript
+
+Writing it yourself takes about fifteen lines, and it is the fastest way I found to make the model stick.
+
+```ts
+type Shape = readonly number[];
+
+const stridesFor = (shape: Shape): number[] => {
+  const strides = new Array<number>(shape.length).fill(1);
+  for (let axis = shape.length - 2; axis >= 0; axis--) {
+    strides[axis] = strides[axis + 1] * shape[axis + 1];
+  }
+  return strides;
+};
+
+const offsetOf = (index: number[], strides: number[]): number =>
+  index.reduce((sum, i, axis) => sum + i * strides[axis], 0);
+
+const data = new Float32Array([0, 1, 2, 3, 4, 5]);
+const strides = stridesFor([2, 3]); // [3, 1]
+
+data[offsetOf([1, 2], strides)]; // 5
+data[offsetOf([2, 1], [1, 3])]; // 5, read through the transposed view
+```
+
+The last line is the whole trick. Same buffer, different strides, and index `[2, 1]` of the transpose lands on the same number as `[1, 2]` of the original.
+
+## Broadcasting is a stride of zero
+
+Adding a shape `[3]` bias to a shape `[2, 3]` matrix works because the library lines shapes up from the right and pretends the bias has a leading axis of size 2. It does not copy the bias twice. It gives that fake axis a stride of zero, so every row reads the same three numbers.
+
+The rule fits in one sentence: compare shapes from the last axis backwards, and each pair must be equal or one of them must be 1.
+
+- `[2, 3]` and `[3]` broadcast to `[2, 3]`.
+- `[4, 1]` and `[1, 5]` broadcast to `[4, 5]`.
+- `[2, 3]` and `[2]` fail, because 3 and 2 do not match.
+
+## A translation table
+
+This is the mapping I kept open in a tab for my first month.
+
+| In TypeScript   | In a tensor library     | Why it matters                                    |
+| --------------- | ----------------------- | ------------------------------------------------- |
+| `Float32Array`  | Storage, with a `dtype` | One type per tensor; mixing them costs a copy.    |
+| `arr.length`    | `shape`                 | A tuple, not a number. Most bugs are shape bugs.  |
+| `y * width + x` | `stride()`              | Explains why views are free and copies are not.   |
+| `arr.map(fn)`   | Elementwise ops         | Vectorised; loops in Python are the slow path.    |
+| `subarray()`    | Slicing and views       | Shares memory, so writes show up in the original. |
+
+## Where this pays off
+
+Every layer in a transformer is a sequence of reshapes, transposes and matrix multiplies. When attention code splits a `[batch, seq, 768]` tensor into twelve heads, it is a reshape to `[batch, seq, 12, 64]` and a transpose. No data moves until something needs it to.
+
+Once I could read those lines as stride changes, model code stopped looking like incantations and started looking like ordinary, slightly dense, TypeScript.

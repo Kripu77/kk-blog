@@ -1,0 +1,85 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../site.config.ts";
+
+const links = [
+  { label: "GitHub", href: site.links.github, detail: "Code from the posts" },
+  { label: "LinkedIn", href: site.links.linkedin, detail: "Work history" },
+  {
+    label: "Email",
+    href: `mailto:${site.author.email}`,
+    detail: site.author.email,
+  },
+  { label: "RSS", href: "/rss.xml", detail: "Every post, in your reader" },
+];
+---
+
+<BaseLayout
+  title="About"
+  description={`About ${site.author.name}: background, links and contact.`}
+>
+  <h1>About</h1>
+  <div class="bio">
+    <p class="lede">
+      I'm Kripu, a software engineer learning how language models work from the
+      tensors up.
+    </p>
+    <p>
+      This blog is my public notebook. I write a post when something finally
+      makes sense to me, usually after it did not for a while. The goal is to
+      explain each idea the way I wish it had been explained to me: with working
+      code, real shapes and no hand waving.
+    </p>
+    <p>
+      Most posts are about LLM internals, the maths that matters in practice,
+      and the engineering around shipping models: evals, tokenizers, latency and
+      cost.
+    </p>
+  </div>
+
+  <h2 class="section-label">Elsewhere</h2>
+  <ul class="links">
+    {links.map((link) => (
+      <li>
+        <a href={link.href}>{link.label}</a>
+        <span>{link.detail}</span>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
+
+<style>
+  .bio {
+    max-width: var(--measure);
+  }
+
+  .bio p + p {
+    margin-top: var(--space-5);
+  }
+
+  .bio p:not(.lede) {
+    margin-bottom: 0;
+  }
+
+  .links {
+    max-width: var(--measure);
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--border-width) solid var(--border);
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--space-4);
+    padding: var(--space-3) 0;
+    border-bottom: var(--border-width) solid var(--border);
+  }
+
+  span {
+    color: var(--ink-muted);
+    font-size: var(--text-md);
+  }
+</style>
