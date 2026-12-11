@@ -33,12 +33,12 @@ const links = [
       inference.
     </p>
     <p>
-      As more people came to rely on the platform and what it could do, a large
-      part of my time went into performance engineering: profiling CPU and heap
-      usage to remove event loop stalls, slow serialisation and garbage
+      As more people came to rely on the platform, performance engineering took
+      up a large part of my time. On the server, that meant profiling CPU and
+      heap usage to remove event loop stalls, slow serialisation and garbage
       collection pauses, so the same infrastructure could serve more users. On
-      the model side, that meant fixing prompt caching bugs and cutting the
-      parts of the system that used more tokens than they needed.
+      the LLM side, it meant fixing prompt caching bugs and cutting the work
+      that burned more tokens than it needed to.
     </p>
     <p>
       This blog is a record of what that work teaches: LLM internals, AI
