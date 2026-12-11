@@ -33,11 +33,12 @@ const links = [
       inference.
     </p>
     <p>
-      As more people used it, most of my time went into performance. I profiled
-      CPU and heap usage to find event loop stalls, slow serialisation and
-      garbage collection pauses, so the same infrastructure could handle more
-      users. I also fixed prompt caching bugs and found the parts of the system
-      that used more tokens than they needed.
+      As more people came to rely on the platform and what it could do, I spent
+      a large part of my time on performance engineering. I profiled CPU and
+      heap usage to find event loop stalls, slow serialisation and garbage
+      collection pauses, so the same infrastructure could handle more users. I
+      also fixed prompt caching bugs and found the parts of the system that used
+      more tokens than they needed.
     </p>
     <p>
       I write here about what I learn along the way: LLM internals, AI
