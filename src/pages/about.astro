@@ -31,9 +31,8 @@ const links = [
       knowledge corpus, builds personalised context for each person over time,
       and takes actions on their behalf with a human in the loop. It runs across
       several frontier models that execute code in our own sandbox
-      infrastructure, with prompt caching and careful context engineering
-      keeping it fast and affordable. Today it runs millions of dollars of
-      inference a year.
+      infrastructure, with careful context engineering keeping it fast and
+      affordable. Today it runs millions of dollars of inference a year.
     </p>
     <p>
       As usage grew, much of my work became performance engineering: squeezing
@@ -41,6 +40,11 @@ const links = [
       people and still feel snappy, never janky. That meant long sessions in CPU
       profiles and heap snapshots, chasing event loop stalls, expensive
       serialisation and garbage collection pauses.
+    </p>
+    <p>
+      The same went for LLM cost. I fixed prompt caching bugs and tracked down
+      the parts of the system that burned more tokens than they needed to,
+      making the whole platform more token efficient.
     </p>
     <p>
       This blog is where I write it down. I post when something finally clicks:
