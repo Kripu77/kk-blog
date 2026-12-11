@@ -21,27 +21,26 @@ const links = [
   <h1>About</h1>
   <div class="bio">
     <p class="lede">
-      I'm Kripu. I love technology and building agentic AI systems, and learning
-      how they work underneath.
+      I'm Kripu. I love technology, building agentic AI systems and learning how
+      they work underneath.
     </p>
     <p>
       Most recently I helped take an agentic platform from proof of concept to
       MVP, and from there to the way a large professional services firm does its
       work. It is deeply integrated with the firm's internal systems and
       knowledge corpus, builds personalised context for each person over time,
-      and takes actions on their behalf with a human in the loop. Frontier
-      models execute code in our own sandbox infrastructure, and today the
-      platform runs millions of dollars of inference a year.
+      and takes actions on their behalf with a human in the loop. It runs across
+      several frontier models that execute code in our own sandbox
+      infrastructure, with prompt caching and careful context engineering
+      keeping it fast and affordable. Today it runs millions of dollars of
+      inference a year.
     </p>
     <p>
-      Getting there meant making it fast and stable, so I spent a lot of time in
-      CPU profiles and heap snapshots: heavy base64 image payloads,
-      <code>JSON.parse</code> calls that blocked the event loop, validation that
-      cost more than it should, and GC pauses that stalled requests.
-    </p>
-    <p>
-      Along the way I've worked across different frontier models, prompt
-      caching, context engineering and rich text editors like Lexical.
+      As usage grew, much of my work became performance engineering: squeezing
+      more out of the same infrastructure so the platform could serve more
+      people and still feel snappy, never janky. That meant long sessions in CPU
+      profiles and heap snapshots, chasing event loop stalls, expensive
+      serialisation and garbage collection pauses.
     </p>
     <p>
       This blog is where I write it down. I post when something finally clicks:
@@ -72,15 +71,6 @@ const links = [
 
   .bio p:not(.lede) {
     margin-bottom: 0;
-  }
-
-  .bio code {
-    padding: 0.1em 0.35em;
-    border: var(--border-width) solid var(--border);
-    border-radius: var(--radius-sm);
-    background: var(--code-bg);
-    font-family: var(--font-mono);
-    font-size: var(--text-code);
   }
 
   .links {
